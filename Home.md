@@ -19,10 +19,10 @@ Create a new user via Conductor with the following configuration:
 
 This user will be used for Digest Authentication.
 
-#### Role adaption for SPARQL user
+#### 3. Role adaption for SPARQL user
 
 Edit the existing SPARQL user and add **SPARQL_UPDATE** under **Account Roles Selected**.
 
 ### Troubleshooting
 
-- If you get **Virtuoso 42000 Error SR186: No permission to execute procedure DB.DBA.SPARUL_DROP with user ID 106, group ID 106**
+- If you get **Virtuoso 42000 Error SR186: No permission to execute procedure DB.DBA.SPARUL_DROP with user ID 106, group ID 106** you probably missed **3. Role adaption for SPARQL user**, didn't you?
