@@ -1,6 +1,6 @@
 # Saft.store.http
 
-## Virtuoso as SPARQL endpoint
+## Setup Virtuoso as SPARQL endpoint for HTTP requests
 
 ### Setup
 
