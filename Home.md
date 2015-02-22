@@ -23,26 +23,17 @@ This user will be used for Digest Authentication.
 
 Edit the existing SPARQL user and add **SPARQL_UPDATE** under **Account Roles Selected**.
 
-## Getting Datatype and language information about the object in triple (restrictions for usage)
+## Emulating Datatype and language information about the object in triple (restrictions for usage)
 
 ### Datatype
-If you send a query via HTTP such as
 
-```
-select ?s ?p ?o (DATATYPE(?o)) as ?otype (LANG(?o)) as ?olang WHERE {<". $resourceUri ."> ?p ?o.}
-```
+Basically there is direct way to get extend information about a SPARQL result set, like data type information or language information. But you can try adding ```(DATATYPE(?o)) as ?otype``` to the SPARQL prologue part. 
 
-to add datatype and language information, with Virtuoso 6.1.8, you will run into the following error:
-
-```
-"Virtuoso 22023 Error SR544: Function __xsd_type() can not find XML Schema datatype that matches SQL datatype UNAME (217)
-```
-
-It seems they fixed that bug for **Virtuoso 7.1+**. For more information look into this [issue](https://github.com/openlink/virtuoso-opensource/issues/247).
+If you execute the sparql SELECT function of this adapter with resultType set to extend, it will fill the gap of missing datatype information by using PHP function to determine the datatype behind the value.
 
 ### Language 
 
-Basically, if you just send a query to Virtuoso you will only receive values for your variables. But in case you need further language information, you can add ```(LANG(?o)) as ?olang``` to the prologue part of your query. 
+In case you need further language information, you can add ```(LANG(?o)) as ?olang``` to the prologue part of your query. 
 
 HTTP store adapter is doing this (uses ?saftLang) to emulate the feature of language information, which you can see for instance in the Virtuoso store adapter. But, it really depends on the endpoint and its feature set whether it supports LANG-function in SPARQL queries or not.
 
@@ -51,3 +42,6 @@ HTTP store adapter is doing this (uses ?saftLang) to emulate the feature of lang
 - If you get **Virtuoso 42000 Error SR186: No permission to execute procedure DB.DBA.SPARUL_DROP with user ID 106, group ID 106** you probably missed **3. Role adaption for SPARQL user**, didn't you?
 
 - If you get HTTP status code 406 in a response, try using GET instead of POST. Furthermore, check value of **Accept** header, maybe it could not be understand by the Virtuoso server.
+
+- If you send a query via HTTP such as ```select ?s ?p ?o (DATATYPE(?o)) as ?otype (LANG(?o)) as ?olang WHERE {<". $resourceUri ."> ?p ?o.}``` to add datatype and language information, with Virtuoso 6.1.8, you will run into the following error: ```Virtuoso 22023 Error SR544: Function __xsd_type() can not find XML Schema datatype that matches SQL datatype UNAME (217)```
+It seems they fixed that bug for **Virtuoso 7.1+**. For more information look into this [issue](https://github.com/openlink/virtuoso-opensource/issues/247).
