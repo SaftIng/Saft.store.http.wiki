@@ -42,7 +42,9 @@ It seems they fixed that bug for **Virtuoso 7.1+**. For more information look in
 
 ### Language 
 
-Basically, if you just send a query to Virtuoso you will only receive values for your variables. But in case you need further language information, you can add ```(LANG(?o)) as ?olang``` to the prologue part of your query.
+Basically, if you just send a query to Virtuoso you will only receive values for your variables. But in case you need further language information, you can add ```(LANG(?o)) as ?olang``` to the prologue part of your query. 
+
+HTTP store adapter is doing this (uses ?saftLang) to emulate the feature of language information, which you can see for instance in the Virtuoso store adapter. 
 
 ### Troubleshooting
 
