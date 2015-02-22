@@ -44,7 +44,7 @@ It seems they fixed that bug for **Virtuoso 7.1+**. For more information look in
 
 Basically, if you just send a query to Virtuoso you will only receive values for your variables. But in case you need further language information, you can add ```(LANG(?o)) as ?olang``` to the prologue part of your query. 
 
-HTTP store adapter is doing this (uses ?saftLang) to emulate the feature of language information, which you can see for instance in the Virtuoso store adapter. 
+HTTP store adapter is doing this (uses ?saftLang) to emulate the feature of language information, which you can see for instance in the Virtuoso store adapter. But, it really depends on the endpoint and its feature set whether it supports LANG-function in SPARQL queries or not.
 
 ### Troubleshooting
 
