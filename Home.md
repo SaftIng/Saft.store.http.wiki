@@ -38,6 +38,8 @@ to add datatype and language information, with Virtuoso 6.1.8, you will run into
 "Virtuoso 22023 Error SR544: Function __xsd_type() can not find XML Schema datatype that matches SQL datatype UNAME (217)
 ```
 
+It seems they fixed that bug for **Virtuoso 7.1+**. For more information look into this [issue](https://github.com/openlink/virtuoso-opensource/issues/247).
+
 ### Language 
 
 Basically, if you just send a query to Virtuoso you will only receive values for your variables. But in case you need further language information, you can add ```(LANG(?o)) as ?olang``` to the prologue part of your query.
