@@ -26,3 +26,5 @@ Edit the existing SPARQL user and add **SPARQL_UPDATE** under **Account Roles Se
 ### Troubleshooting
 
 - If you get **Virtuoso 42000 Error SR186: No permission to execute procedure DB.DBA.SPARUL_DROP with user ID 106, group ID 106** you probably missed **3. Role adaption for SPARQL user**, didn't you?
+
+- If you get HTTP status code 406 in a response, try using GET instead of POST. And further more, maybe the **Accept** header value could not be understand by the Virtuoso server.
