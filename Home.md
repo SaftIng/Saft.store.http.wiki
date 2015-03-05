@@ -4,6 +4,8 @@
 
 ### Setup
 
+To be able to execute both SPARQL SELECT and UPDATE queries, you have to do the following steps.
+
 #### 1. Virtuoso 6.1.8+
 
 Only Virtuoso 6.1.8 and higher supports SPARQL UPDATE queries via HTTP. Have no Ubuntu package? Have a look [here](https://github.com/k00ni/virtuoso-upstream/releases)
